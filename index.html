@@ -3,38 +3,40 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Phone 360 | Mobile Store</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone 360 | Premium Mobile Store</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#080d18;color:white}
-header{background:#111c30;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:27px;font-weight:bold;color:#38bdf8}
-nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
-.hero{text-align:center;padding:65px 15px;background:linear-gradient(130deg,#102e50,#111827)}
-.hero h1{font-size:38px;margin-bottom:15px}
-.hero h1 span{color:#38bdf8}
+body{background:#080b14;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 6%;background:#111827;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:bold;color:#38bdf8}
+nav a{color:white;text-decoration:none;margin-left:12px;font-size:13px}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(130deg,#102e50,#080b14)}
+.hero h1{font-size:36px;margin-bottom:15px}
+.hero span{color:#38bdf8}
 .hero p{color:#cbd5e1;margin-bottom:22px}
-.search{width:90%;max-width:450px;padding:15px;border:0;border-radius:10px;font-size:16px}
-.container{padding:40px 6%}
-.heading{text-align:center;font-size:28px;margin-bottom:25px}
+input{width:90%;max-width:480px;padding:15px;border:1px solid #334155;border-radius:10px;background:#172337;color:white;font-size:16px}
+.container{padding:35px 5%}
+.heading{text-align:center;font-size:27px;margin-bottom:25px}
 .filters{text-align:center;margin-bottom:25px}
-.filters button{margin:5px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#142238;border:1px solid #263b58;border-radius:15px;padding:22px;text-align:center}
-.phone{height:130px;display:flex;align-items:center;justify-content:center;font-size:85px;background:linear-gradient(135deg,#1e3a5f,#101827);border-radius:12px;margin-bottom:15px}
-.card h3{color:#38bdf8;margin:10px}
-.card p{color:#cbd5e1;line-height:1.8;font-size:14px}
-.price{color:#4ade80;font-weight:bold;margin:15px}
-button{background:#0284c7;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
+button{border:0;border-radius:8px;padding:11px 15px;background:#0284c7;color:white;font-weight:bold;cursor:pointer;margin:4px}
 button:hover{background:#0369a1}
-.details{display:none;padding:35px 6%;background:#111c30;text-align:center}
-.details .phone{max-width:220px;margin:20px auto}
-.details p{line-height:2;color:#dbeafe}
-.details h2{color:#38bdf8;margin:12px}
-.back{background:#475569;margin-top:15px}
-.about{text-align:center;padding:45px 15px;background:#101a2c;line-height:1.9}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:17px}
+.card{background:#131e30;border:1px solid #263b55;border-radius:14px;padding:12px;text-align:center;overflow:hidden}
+.card img{width:100%;height:190px;object-fit:contain;background:#f4f4f4;border-radius:10px}
+.card h3{font-size:16px;margin:13px 0 7px}
+.card p{font-size:13px;color:#aabbd0}
+.card button{width:100%;margin-top:12px}
+.brand{color:#38bdf8;font-size:12px}
+.details{display:none;text-align:center;background:#131e30;margin:20px 5%;padding:25px;border-radius:15px}
+.details img{width:220px;height:260px;object-fit:contain;background:white;border-radius:12px;margin:15px}
+.details p{line-height:2;color:#d1d5db}
+.about{text-align:center;padding:40px 15px;background:#111827;line-height:1.9}
 footer{text-align:center;padding:25px;color:#94a3b8}
+@media(max-width:450px){
+.hero h1{font-size:29px}
+nav a{font-size:11px;margin-left:6px}
+}
 </style>
 </head>
 <body>
@@ -49,98 +51,118 @@ footer{text-align:center;padding:25px;color:#94a3b8}
 </header>
 
 <section class="hero" id="home">
-<h1>Welcome to <span>Phone 360</span></h1>
-<p>Discover. Compare. Choose your smartphone.</p>
-<input class="search" id="search" placeholder="Search mobile phones...">
+<h1>Discover <span>Phone 360</span></h1>
+<p>Your world of smartphones. All brands, one destination.</p>
+<input id="search" placeholder="Search any phone or brand...">
 </section>
 
 <section class="container" id="phones">
-<h2 class="heading">Explore Smartphones</h2>
-<div class="filters">
-<button onclick="filterPhones('all')">All Phones</button>
-<button onclick="filterPhones('Samsung')">Samsung</button>
-<button onclick="filterPhones('Apple')">iPhone</button>
-<button onclick="filterPhones('Infinix')">Infinix</button>
-<button onclick="filterPhones('Redmi')">Redmi</button>
-</div>
+<h2 class="heading">Explore All Smartphones</h2>
+<div class="filters" id="filters"></div>
 <div class="products" id="products"></div>
 </section>
 
 <section class="details" id="details">
 <div id="detailContent"></div>
-<button class="back" onclick="closeDetails()">← Back to Phones</button>
+<button onclick="closeDetails()">← Back to Phones</button>
 </section>
 
 <section class="about" id="about">
 <h2>About Phone 360</h2>
-<p>Your destination for discovering smartphones and mobile technology.</p>
-<p>Explore mobile phones and compare their specifications.</p>
+<p>Explore smartphones from leading brands around the world.</p>
+<p>Compare devices and discover your next smartphone.</p>
 </section>
 
-<footer>
-<p>© 2026 Phone 360 | All Rights Reserved</p>
-<p>Mobile Shopping Experience</p>
-</footer>
+<footer>© 2026 PHONE 360 | All Rights Reserved</footer>
 
 <script>
+const photos=[
+"https://images.unsplash.com/photo-1511709268805-74d7b3b4c6c3?auto=format&fit=crop&w=800&q=85",
+"https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=85",
+"https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=800&q=85",
+"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=800&q=85",
+"https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=800&q=85"
+];
+
 const phones=[
-{name:"Samsung Galaxy S Series",brand:"Samsung",ram:"12 GB",storage:"256 GB",camera:"50 MP",battery:"5000 mAh",price:"Contact for price"},
-{name:"Samsung Galaxy A Series",brand:"Samsung",ram:"8 GB",storage:"128 GB",camera:"50 MP",battery:"5000 mAh",price:"Contact for price"},
-{name:"Apple iPhone 16",brand:"Apple",ram:"8 GB",storage:"128 GB",camera:"48 MP",battery:"Built-in rechargeable",price:"Contact for price"},
-{name:"Apple iPhone 16 Pro",brand:"Apple",ram:"8 GB",storage:"256 GB",camera:"48 MP",battery:"Built-in rechargeable",price:"Contact for price"},
-{name:"Infinix Note Series",brand:"Infinix",ram:"8 GB",storage:"256 GB",camera:"50 MP",battery:"5000 mAh",price:"Contact for price"},
-{name:"Infinix Hot Series",brand:"Infinix",ram:"8 GB",storage:"128 GB",camera:"50 MP",battery:"5000 mAh",price:"Contact for price"},
-{name:"Redmi Note Series",brand:"Redmi",ram:"8 GB",storage:"256 GB",camera:"50 MP",battery:"5000 mAh",price:"Contact for price"},
-{name:"Redmi A Series",brand:"Redmi",ram:"4 GB",storage:"128 GB",camera:"13 MP",battery:"5000 mAh",price:"Contact for price"}
+["Samsung","Galaxy S25 Ultra",0],
+["Samsung","Galaxy S25",1],
+["Samsung","Galaxy A56",2],
+["Apple","iPhone 17 Pro",3],
+["Apple","iPhone 16",4],
+["Xiaomi","Xiaomi 15",0],
+["Redmi","Redmi Note 14 Pro",1],
+["POCO","POCO X7 Pro",2],
+["Infinix","Infinix Note 50",3],
+["Infinix","Infinix Hot Series",4],
+["Tecno","Camon Series",0],
+["Tecno","Pova Series",1],
+["Vivo","Vivo V Series",2],
+["Vivo","Vivo X Series",3],
+["OPPO","Reno Series",4],
+["OPPO","Find X Series",0],
+["Realme","Realme GT Series",1],
+["OnePlus","OnePlus 13",2],
+["Google","Pixel 10",3],
+["Motorola","Edge Series",4],
+["Nothing","Nothing Phone",0],
+["Huawei","Pura Series",1],
+["Nokia","Nokia Smartphone",2]
 ];
 
 const products=document.getElementById("products");
+const filters=document.getElementById("filters");
+
+function makeFilters(){
+filters.innerHTML='<button onclick="filterBrand(\'All\')">All Brands</button>';
+[...new Set(phones.map(p=>p[0]))].forEach(brand=>{
+filters.innerHTML+=`<button onclick="filterBrand('${brand}')">${brand}</button>`;
+});
+}
 
 function showPhones(list){
 products.innerHTML="";
 list.forEach(phone=>{
-let index=phones.indexOf(phone);
+let i=phones.indexOf(phone);
 products.innerHTML+=`
 <div class="card">
-<div class="phone">📱</div>
-<h3>${phone.name}</h3>
-<p>${phone.ram} RAM | ${phone.storage}</p>
-<div class="price">${phone.price}</div>
-<button onclick="showDetails(${index})">View Details</button>
+<img src="${photos[phone[2]]}" alt="${phone[1]}" loading="lazy">
+<div class="brand">${phone[0]}</div>
+<h3>${phone[1]}</h3>
+<p>View phone specifications and details</p>
+<button onclick="showDetails(${i})">View Details</button>
 </div>`;
 });
+}
+
+function filterBrand(brand){
+showPhones(brand==="All"?phones:phones.filter(p=>p[0]===brand));
 }
 
 function showDetails(i){
 let p=phones[i];
 document.getElementById("detailContent").innerHTML=`
-<div class="phone">📱</div>
-<h2>${p.name}</h2>
-<p><b>Brand:</b> ${p.brand}</p>
-<p><b>RAM:</b> ${p.ram}</p>
-<p><b>Storage:</b> ${p.storage}</p>
-<p><b>Camera:</b> ${p.camera}</p>
-<p><b>Battery:</b> ${p.battery}</p>
-<p><b>Price:</b> ${p.price}</p>
-<p>For price and availability, contact our store.</p>`;
+<h2>${p[1]}</h2>
+<img src="${photos[p[2]]}" alt="${p[1]}">
+<p><b>Brand:</b> ${p[0]}</p>
+<p><b>Model:</b> ${p[1]}</p>
+<p><b>Price:</b> Contact for latest price</p>
+<p>Specifications and available variants can be added for this exact model.</p>`;
 document.getElementById("details").style.display="block";
-document.getElementById("details").scrollIntoView();
+document.getElementById("details").scrollIntoView({behavior:"smooth"});
 }
 
 function closeDetails(){
 document.getElementById("details").style.display="none";
-document.getElementById("phones").scrollIntoView();
-}
-
-function filterPhones(brand){
-showPhones(brand==="all"?phones:phones.filter(p=>p.brand===brand));
+document.getElementById("phones").scrollIntoView({behavior:"smooth"});
 }
 
 document.getElementById("search").addEventListener("input",function(){
 let q=this.value.toLowerCase();
-showPhones(phones.filter(p=>p.name.toLowerCase().includes(q)));
+showPhones(phones.filter(p=>(p[0]+" "+p[1]).toLowerCase().includes(q)));
 });
 
+makeFilters();
 showPhones(phones);
 </script>
 </body>
