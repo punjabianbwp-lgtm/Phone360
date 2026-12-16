@@ -4,58 +4,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Phone 360</title>
+<title>Phone 360 | Mobile Store</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial}
-header{background:#101a2c;padding:22px;text-align:center}
-.logo{font-size:30px;font-weight:bold;color:#38bdf8}
-.hero{text-align:center;padding:65px 15px;background:linear-gradient(135deg,#102c49,#111827)}
-h1{font-size:36px}
-h1 span{color:#38bdf8}
-.hero p{color:#ddd}
-input{padding:15px;width:90%;max-width:400px;border:0;border-radius:9px}
-.container{padding:35px 15px}
-h2{text-align:center}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:#142238;padding:22px;border-radius:14px;text-align:center}
-.phone{font-size:65px}
-.card h3{color:#38bdf8}
-.card p{line-height:1.8;color:#ddd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080d18;color:white}
+header{background:#111c30;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:27px;font-weight:bold;color:#38bdf8}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(130deg,#102e50,#111827)}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero h1 span{color:#38bdf8}
+.hero p{color:#cbd5e1;margin-bottom:22px}
+.search{width:90%;max-width:450px;padding:15px;border:0;border-radius:10px;font-size:16px}
+.container{padding:40px 6%}
+.heading{text-align:center;font-size:28px;margin-bottom:25px}
+.filters{text-align:center;margin-bottom:25px}
+.filters button{margin:5px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#142238;border:1px solid #263b58;border-radius:15px;padding:22px;text-align:center}
+.phone{height:130px;display:flex;align-items:center;justify-content:center;font-size:85px;background:linear-gradient(135deg,#1e3a5f,#101827);border-radius:12px;margin-bottom:15px}
+.card h3{color:#38bdf8;margin:10px}
+.card p{color:#cbd5e1;line-height:1.8;font-size:14px}
 .price{color:#4ade80;font-weight:bold;margin:15px}
-button{padding:12px 20px;background:#0284c7;color:white;border:0;border-radius:8px}
-.about{text-align:center;background:#101a2c;padding:35px}
-footer{text-align:center;padding:20px;color:#aaa}
+button{background:#0284c7;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
+button:hover{background:#0369a1}
+.details{display:none;padding:35px 6%;background:#111c30;text-align:center}
+.details .phone{max-width:220px;margin:20px auto}
+.details p{line-height:2;color:#dbeafe}
+.details h2{color:#38bdf8;margin:12px}
+.back{background:#475569;margin-top:15px}
+.about{text-align:center;padding:45px 15px;background:#101a2c;line-height:1.9}
+footer{text-align:center;padding:25px;color:#94a3b8}
 </style>
 </head>
 <body>
-<header><div class="logo">PHONE 360</div></header>
-<section class="hero">
+
+<header>
+<div class="logo">PHONE 360</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#phones">Phones</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
 <h1>Welcome to <span>Phone 360</span></h1>
-<p>Explore the world of smartphones</p>
-<input id="search" placeholder="Search your favourite phone...">
+<p>Discover. Compare. Choose your smartphone.</p>
+<input class="search" id="search" placeholder="Search mobile phones...">
 </section>
-<section class="container">
-<h2>Our Smartphones</h2>
-<div class="products" id="products">
-<div class="card"><div class="phone">📱</div><h3>Samsung Galaxy</h3><p>Premium display<br>Powerful camera<br>Fast performance</p><div class="price">Contact for price</div><button onclick="alert('Samsung Galaxy selected')">Explore</button></div>
-<div class="card"><div class="phone">📱</div><h3>Apple iPhone</h3><p>Premium design<br>Excellent camera<br>Powerful processor</p><div class="price">Contact for price</div><button onclick="alert('iPhone selected')">Explore</button></div>
-<div class="card"><div class="phone">📱</div><h3>Infinix</h3><p>Modern design<br>Long battery<br>Great performance</p><div class="price">Contact for price</div><button onclick="alert('Infinix selected')">Explore</button></div>
-<div class="card"><div class="phone">📱</div><h3>Redmi</h3><p>Smart features<br>Beautiful display<br>Reliable performance</p><div class="price">Contact for price</div><button onclick="alert('Redmi selected')">Explore</button></div>
+
+<section class="container" id="phones">
+<h2 class="heading">Explore Smartphones</h2>
+<div class="filters">
+<button onclick="filterPhones('all')">All Phones</button>
+<button onclick="filterPhones('Samsung')">Samsung</button>
+<button onclick="filterPhones('Apple')">iPhone</button>
+<button onclick="filterPhones('Infinix')">Infinix</button>
+<button onclick="filterPhones('Redmi')">Redmi</button>
 </div>
+<div class="products" id="products"></div>
 </section>
-<section class="about">
+
+<section class="details" id="details">
+<div id="detailContent"></div>
+<button class="back" onclick="closeDetails()">← Back to Phones</button>
+</section>
+
+<section class="about" id="about">
 <h2>About Phone 360</h2>
-<p>Your destination for exploring smartphones and mobile technology.</p>
+<p>Your destination for discovering smartphones and mobile technology.</p>
+<p>Explore mobile phones and compare their specifications.</p>
 </section>
-<footer>© 2026 Phone 360. All Rights Reserved.</footer>
+
+<footer>
+<p>© 2026 Phone 360 | All Rights Reserved</p>
+<p>Mobile Shopping Experience</p>
+</footer>
+
 <script>
-document.getElementById('search').addEventListener('input',function(){
+const phones=[
+{name:"Samsung Galaxy S Series",brand:"Samsung",ram:"12 GB",storage:"256 GB",camera:"50 MP",battery:"5000 mAh",price:"Contact for price"},
+{name:"Samsung Galaxy A Series",brand:"Samsung",ram:"8 GB",storage:"128 GB",camera:"50 MP",battery:"5000 mAh",price:"Contact for price"},
+{name:"Apple iPhone 16",brand:"Apple",ram:"8 GB",storage:"128 GB",camera:"48 MP",battery:"Built-in rechargeable",price:"Contact for price"},
+{name:"Apple iPhone 16 Pro",brand:"Apple",ram:"8 GB",storage:"256 GB",camera:"48 MP",battery:"Built-in rechargeable",price:"Contact for price"},
+{name:"Infinix Note Series",brand:"Infinix",ram:"8 GB",storage:"256 GB",camera:"50 MP",battery:"5000 mAh",price:"Contact for price"},
+{name:"Infinix Hot Series",brand:"Infinix",ram:"8 GB",storage:"128 GB",camera:"50 MP",battery:"5000 mAh",price:"Contact for price"},
+{name:"Redmi Note Series",brand:"Redmi",ram:"8 GB",storage:"256 GB",camera:"50 MP",battery:"5000 mAh",price:"Contact for price"},
+{name:"Redmi A Series",brand:"Redmi",ram:"4 GB",storage:"128 GB",camera:"13 MP",battery:"5000 mAh",price:"Contact for price"}
+];
+
+const products=document.getElementById("products");
+
+function showPhones(list){
+products.innerHTML="";
+list.forEach(phone=>{
+let index=phones.indexOf(phone);
+products.innerHTML+=`
+<div class="card">
+<div class="phone">📱</div>
+<h3>${phone.name}</h3>
+<p>${phone.ram} RAM | ${phone.storage}</p>
+<div class="price">${phone.price}</div>
+<button onclick="showDetails(${index})">View Details</button>
+</div>`;
+});
+}
+
+function showDetails(i){
+let p=phones[i];
+document.getElementById("detailContent").innerHTML=`
+<div class="phone">📱</div>
+<h2>${p.name}</h2>
+<p><b>Brand:</b> ${p.brand}</p>
+<p><b>RAM:</b> ${p.ram}</p>
+<p><b>Storage:</b> ${p.storage}</p>
+<p><b>Camera:</b> ${p.camera}</p>
+<p><b>Battery:</b> ${p.battery}</p>
+<p><b>Price:</b> ${p.price}</p>
+<p>For price and availability, contact our store.</p>`;
+document.getElementById("details").style.display="block";
+document.getElementById("details").scrollIntoView();
+}
+
+function closeDetails(){
+document.getElementById("details").style.display="none";
+document.getElementById("phones").scrollIntoView();
+}
+
+function filterPhones(brand){
+showPhones(brand==="all"?phones:phones.filter(p=>p.brand===brand));
+}
+
+document.getElementById("search").addEventListener("input",function(){
 let q=this.value.toLowerCase();
-document.querySelectorAll('.card').forEach(c=>{
-c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+showPhones(phones.filter(p=>p.name.toLowerCase().includes(q)));
 });
-});
+
+showPhones(phones);
 </script>
 </body>
 </html>
