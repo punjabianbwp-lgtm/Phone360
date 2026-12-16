@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phone 360</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:white;font-family:Arial}
+header{background:#101a2c;padding:22px;text-align:center}
+.logo{font-size:30px;font-weight:bold;color:#38bdf8}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(135deg,#102c49,#111827)}
+h1{font-size:36px}
+h1 span{color:#38bdf8}
+.hero p{color:#ddd}
+input{padding:15px;width:90%;max-width:400px;border:0;border-radius:9px}
+.container{padding:35px 15px}
+h2{text-align:center}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#142238;padding:22px;border-radius:14px;text-align:center}
+.phone{font-size:65px}
+.card h3{color:#38bdf8}
+.card p{line-height:1.8;color:#ddd}
+.price{color:#4ade80;font-weight:bold;margin:15px}
+button{padding:12px 20px;background:#0284c7;color:white;border:0;border-radius:8px}
+.about{text-align:center;background:#101a2c;padding:35px}
+footer{text-align:center;padding:20px;color:#aaa}
+</style>
+</head>
+<body>
+<header><div class="logo">PHONE 360</div></header>
+<section class="hero">
+<h1>Welcome to <span>Phone 360</span></h1>
+<p>Explore the world of smartphones</p>
+<input id="search" placeholder="Search your favourite phone...">
+</section>
+<section class="container">
+<h2>Our Smartphones</h2>
+<div class="products" id="products">
+<div class="card"><div class="phone">📱</div><h3>Samsung Galaxy</h3><p>Premium display<br>Powerful camera<br>Fast performance</p><div class="price">Contact for price</div><button onclick="alert('Samsung Galaxy selected')">Explore</button></div>
+<div class="card"><div class="phone">📱</div><h3>Apple iPhone</h3><p>Premium design<br>Excellent camera<br>Powerful processor</p><div class="price">Contact for price</div><button onclick="alert('iPhone selected')">Explore</button></div>
+<div class="card"><div class="phone">📱</div><h3>Infinix</h3><p>Modern design<br>Long battery<br>Great performance</p><div class="price">Contact for price</div><button onclick="alert('Infinix selected')">Explore</button></div>
+<div class="card"><div class="phone">📱</div><h3>Redmi</h3><p>Smart features<br>Beautiful display<br>Reliable performance</p><div class="price">Contact for price</div><button onclick="alert('Redmi selected')">Explore</button></div>
+</div>
+</section>
+<section class="about">
+<h2>About Phone 360</h2>
+<p>Your destination for exploring smartphones and mobile technology.</p>
+</section>
+<footer>© 2026 Phone 360. All Rights Reserved.</footer>
+<script>
+document.getElementById('search').addEventListener('input',function(){
+let q=this.value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+});
+});
+</script>
+</body>
+</html>
